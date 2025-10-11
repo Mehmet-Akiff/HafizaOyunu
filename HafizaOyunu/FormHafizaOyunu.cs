@@ -8,7 +8,6 @@ namespace HafizaOyunu
 {
     public partial class FormHafizaOyunu : Form
     {
-        // --- Oyun verileri (designer tarafında form elemanları var) ---
         Random rastgele = new Random();
         List<string> ikonlar = new List<string>()
         {
@@ -41,38 +40,39 @@ namespace HafizaOyunu
             var kartIkonlari = ikonlar.Concat(ikonlar).OrderBy(x => rastgele.Next()).ToList();
 
             panelKartlar.Controls.Clear();
-            ilkSecim = null;
-            ikinciSecim = null;
-            aktifOyuncu = 1;
-            oyuncu1Skor = oyuncu2Skor = bulunanCiftSayisi = 0;
-
             for (int i = 0; i < 40; i++)
             {
                 var kart = new Button
                 {
-                    Text = kartIkonlari[i], // başlangıçta görünür; başlangıç timer'ı sonra kapatacak
+                    Text = kartIkonlari[i], // Başlangıçta sembol göster
                     Font = new Font("Webdings", 48, FontStyle.Bold),
-                    Size = new Size(100, 100),
-                    ForeColor = Color.White,
-                    BackColor = Color.CornflowerBlue,
+                    Size = new Size(80, 80),
+                    ForeColor = Color.Black,
+                    BackColor = Color.LightBlue,
                     Tag = kartIkonlari[i],
-                    Enabled = true
+                    Margin = new Padding(5)
                 };
                 kart.Click += Kart_Click;
                 panelKartlar.Controls.Add(kart);
             }
 
-            panelKartlar.Enabled = false;
-            baslangicGosterimTimer.Start();
+            baslangicGosterimTimer.Start(); // 5 saniye açık göster
         }
 
         private void baslangicGosterimTimer_Tick(object sender, EventArgs e)
         {
             baslangicGosterimTimer.Stop();
+
+            // Kartları kapat
             foreach (Button kart in panelKartlar.Controls)
             {
-                if (kart.Enabled) kart.Text = "?";
+                kart.Text = "";
+                kart.BackColor = Color.Gray;
+                kart.ForeColor = Color.Gray;
+                kart.UseVisualStyleBackColor = false;
+                kart.Enabled = true;
             }
+
             panelKartlar.Enabled = true;
             lblAktifOyuncu.Text = "Sıra 1. Oyuncuda";
         }
@@ -80,17 +80,15 @@ namespace HafizaOyunu
         private void Kart_Click(object sender, EventArgs e)
         {
             Button tiklananKart = sender as Button;
-            if (tiklananKart == null) return;
-            if (!tiklananKart.Enabled) return;
-            if (ilkSecim == tiklananKart) return;
-            if (!panelKartlar.Enabled) return;
+            if (tiklananKart == null || ilkSecim == tiklananKart || !panelKartlar.Enabled) return;
 
             tiklananKart.Text = tiklananKart.Tag.ToString();
+            tiklananKart.ForeColor = Color.Black;
+            tiklananKart.BackColor = Color.LightBlue;
 
             if (ilkSecim == null)
             {
                 ilkSecim = tiklananKart;
-                kartAcikKalmaTimer.Stop();
                 kartAcikKalmaTimer.Start();
                 return;
             }
@@ -101,6 +99,7 @@ namespace HafizaOyunu
 
             if (ilkSecim.Tag.ToString() == ikinciSecim.Tag.ToString())
             {
+                // Eşleşti
                 ilkSecim.Enabled = false;
                 ikinciSecim.Enabled = false;
                 bulunanCiftSayisi++;
@@ -111,15 +110,11 @@ namespace HafizaOyunu
                 lblOyuncu1Skor.Text = $"1. Oyuncu: {oyuncu1Skor}";
                 lblOyuncu2Skor.Text = $"2. Oyuncu: {oyuncu2Skor}";
 
-                ilkSecim = null;
-                ikinciSecim = null;
-                panelKartlar.Enabled = true;
-
+                SırayıSifirla();
                 OyunBittiMiKontrolEt();
             }
             else
             {
-                hataliCiftTimer.Stop();
                 hataliCiftTimer.Start();
             }
         }
@@ -129,38 +124,58 @@ namespace HafizaOyunu
             kartAcikKalmaTimer.Stop();
             if (ilkSecim != null && ikinciSecim == null)
             {
-                ilkSecim.Text = "?";
-                ilkSecim = null;
+                ilkSecim.Text = "";
+                ilkSecim.BackColor = Color.Gray;
+                ilkSecim.ForeColor = Color.Gray;
+                SırayıSifirla();
                 SiraDegistir();
             }
-            panelKartlar.Enabled = true;
         }
 
         private void hataliCiftTimer_Tick(object sender, EventArgs e)
         {
             hataliCiftTimer.Stop();
 
-            if (ilkSecim != null) ilkSecim.Text = "?";
-            if (ikinciSecim != null) ikinciSecim.Text = "?";
+            if (ilkSecim != null)
+            {
+                ilkSecim.Text = "";
+                ilkSecim.BackColor = Color.Gray;
+                ilkSecim.ForeColor = Color.Gray;
+            }
 
-            ilkSecim = null;
-            ikinciSecim = null;
+            if (ikinciSecim != null)
+            {
+                ikinciSecim.Text = "";
+                ikinciSecim.BackColor = Color.Gray;
+                ikinciSecim.ForeColor = Color.Gray;
+            }
 
+            SırayıSifirla();
             SiraDegistir();
-            panelKartlar.Enabled = true;
         }
 
         private void SiraDegistir()
         {
             aktifOyuncu = (aktifOyuncu == 1) ? 2 : 1;
             lblAktifOyuncu.Text = $"Sıra {aktifOyuncu}. Oyuncuda";
+            panelKartlar.Enabled = true;
+        }
+
+        private void SırayıSifirla()
+        {
+            ilkSecim = null;
+            ikinciSecim = null;
+            panelKartlar.Enabled = true;
         }
 
         private void OyunBittiMiKontrolEt()
         {
             string kazananMesaji = "";
-            if (oyuncu1Skor == 11) kazananMesaji = "1. Oyuncu 11 çifte ulaştı ve oyunu kazandı!";
-            else if (oyuncu2Skor == 11) kazananMesaji = "2. Oyuncu 11 çifte ulaştı ve oyunu kazandı!";
+
+            if (oyuncu1Skor == 11)
+                kazananMesaji = "1. Oyuncu 11 çifte ulaştı ve oyunu kazandı!";
+            else if (oyuncu2Skor == 11)
+                kazananMesaji = "2. Oyuncu 11 çifte ulaştı ve oyunu kazandı!";
             else if (bulunanCiftSayisi == 20)
             {
                 if (oyuncu1Skor > oyuncu2Skor) kazananMesaji = "Tüm çiftler bulundu! 1. Oyuncu kazandı!";
