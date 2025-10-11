@@ -32,12 +32,11 @@
             // 
             // panelKartlar
             // 
+            this.panelKartlar.Enabled = false;
             this.panelKartlar.Location = new System.Drawing.Point(12, 54);
             this.panelKartlar.Name = "panelKartlar";
             this.panelKartlar.Size = new System.Drawing.Size(880, 480);
             this.panelKartlar.TabIndex = 0;
-            this.panelKartlar.Enabled = false;
-            this.panelKartlar.WrapContents = true;
             // 
             // lblOyuncu1Skor
             // 
@@ -45,7 +44,7 @@
             this.lblOyuncu1Skor.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
             this.lblOyuncu1Skor.Location = new System.Drawing.Point(12, 15);
             this.lblOyuncu1Skor.Name = "lblOyuncu1Skor";
-            this.lblOyuncu1Skor.Size = new System.Drawing.Size(95, 20);
+            this.lblOyuncu1Skor.Size = new System.Drawing.Size(136, 25);
             this.lblOyuncu1Skor.TabIndex = 1;
             this.lblOyuncu1Skor.Text = "1. Oyuncu: 0";
             // 
@@ -55,31 +54,34 @@
             this.lblOyuncu2Skor.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
             this.lblOyuncu2Skor.Location = new System.Drawing.Point(760, 15);
             this.lblOyuncu2Skor.Name = "lblOyuncu2Skor";
-            this.lblOyuncu2Skor.Size = new System.Drawing.Size(95, 20);
+            this.lblOyuncu2Skor.Size = new System.Drawing.Size(136, 25);
             this.lblOyuncu2Skor.TabIndex = 2;
             this.lblOyuncu2Skor.Text = "2. Oyuncu: 0";
             // 
             // lblAktifOyuncu
             // 
             this.lblAktifOyuncu.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
-            this.lblAktifOyuncu.Location = new System.Drawing.Point(350, 15);
+            this.lblAktifOyuncu.Location = new System.Drawing.Point(154, 4);
             this.lblAktifOyuncu.Name = "lblAktifOyuncu";
-            this.lblAktifOyuncu.Size = new System.Drawing.Size(200, 20);
+            this.lblAktifOyuncu.Size = new System.Drawing.Size(600, 36);
             this.lblAktifOyuncu.TabIndex = 3;
             this.lblAktifOyuncu.Text = "Sıra 1. Oyuncuda";
             this.lblAktifOyuncu.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // Timers
+            // baslangicGosterimTimer
             // 
             this.baslangicGosterimTimer.Interval = 5000;
             this.baslangicGosterimTimer.Tick += new System.EventHandler(this.baslangicGosterimTimer_Tick);
-
+            // 
+            // kartAcikKalmaTimer
+            // 
             this.kartAcikKalmaTimer.Interval = 5000;
             this.kartAcikKalmaTimer.Tick += new System.EventHandler(this.kartAcikKalmaTimer_Tick);
-
+            // 
+            // hataliCiftTimer
+            // 
             this.hataliCiftTimer.Interval = 1000;
             this.hataliCiftTimer.Tick += new System.EventHandler(this.hataliCiftTimer_Tick);
-
             // 
             // FormHafizaOyunu
             // 
@@ -90,12 +92,13 @@
             this.Controls.Add(this.panelKartlar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.MaximizeBox = false;
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Name = "FormHafizaOyunu";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Hafıza Oyunu";
             this.Load += new System.EventHandler(this.FormHafizaOyunu_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
+
         }
     }
 }
